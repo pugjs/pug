@@ -540,7 +540,11 @@ Lexer.prototype = {
       tok = this.tok('start-pug-interpolation');
       this.incrementColumn(2);
       this.tokens.push(this.tokEnd(tok));
-      var child = new this.constructor(value.substr(indexOfStart + 2), {
+      // Attribute expressions may continue beyond the current text line, except
+      // in pipeless text, where this.input is the template after the whole block.
+      var childInput = value.substr(indexOfStart + 2);
+      var followingInput = this.inPipelessText ? '' : this.input;
+      var child = new this.constructor(childInput + followingInput, {
         filename: this.filename,
         interpolated: true,
         startingLine: this.lineno,
@@ -552,17 +556,32 @@ Lexer.prototype = {
         interpolated = child.getTokens();
       } catch (ex) {
         if (ex.code && /^PUG:/.test(ex.code)) {
+          this.lineno = ex.line;
           this.colno = ex.column;
           this.error(ex.code.substr(4), ex.msg);
         }
         throw ex;
       }
+      // Keep following lines in the parent, and only add the closing line as text.
+      var consumed =
+        childInput.length + followingInput.length - child.input.length;
+      var remaining;
+      if (consumed > childInput.length) {
+        this.input = child.input;
+        var newline = this.input.indexOf('\n');
+        if (newline === -1) newline = this.input.length;
+        remaining = this.input.substr(0, newline);
+        this.consume(newline);
+      } else {
+        remaining = childInput.substr(consumed);
+      }
+      this.lineno = child.lineno;
       this.colno = child.colno;
       this.tokens = this.tokens.concat(interpolated);
       tok = this.tok('end-pug-interpolation');
       this.incrementColumn(1);
       this.tokens.push(this.tokEnd(tok));
-      this.addText(type, child.input);
+      this.addText(type, remaining);
       return;
     }
     if (
@@ -1489,6 +1508,12 @@ Lexer.prototype = {
     var tok;
 
     if (captures) {
+      if (this.interpolated) {
+        this.error(
+          'NO_END_BRACKET',
+          'End of line was reached with no closing bracket for interpolation.'
+        );
+      }
       var indents = captures[1].length;
 
       this.incrementLine(1);
@@ -1586,6 +1611,7 @@ Lexer.prototype = {
       this.consume(stringPtr);
       while (this.input.length === 0 && tokens[tokens.length - 1] === '')
         tokens.pop();
+      this.inPipelessText = true;
       tokens.forEach(
         function(token, i) {
           var tok;
@@ -1596,6 +1622,7 @@ Lexer.prototype = {
           this.addText('text', token);
         }.bind(this)
       );
+      this.inPipelessText = false;
       this.tokens.push(this.tokEnd(this.tok('end-pipeless-text')));
       return true;
     }
