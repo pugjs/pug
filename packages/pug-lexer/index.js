@@ -540,9 +540,11 @@ Lexer.prototype = {
       tok = this.tok('start-pug-interpolation');
       this.incrementColumn(2);
       this.tokens.push(this.tokEnd(tok));
-      // Attribute expressions may continue beyond the current text line.
+      // Attribute expressions may continue beyond the current text line, except
+      // in pipeless text, where this.input is the template after the whole block.
       var childInput = value.substr(indexOfStart + 2);
-      var child = new this.constructor(childInput + this.input, {
+      var followingInput = this.inPipelessText ? '' : this.input;
+      var child = new this.constructor(childInput + followingInput, {
         filename: this.filename,
         interpolated: true,
         startingLine: this.lineno,
@@ -561,7 +563,8 @@ Lexer.prototype = {
         throw ex;
       }
       // Keep following lines in the parent, and only add the closing line as text.
-      var consumed = childInput.length + this.input.length - child.input.length;
+      var consumed =
+        childInput.length + followingInput.length - child.input.length;
       var remaining;
       if (consumed > childInput.length) {
         this.input = child.input;
@@ -1608,6 +1611,7 @@ Lexer.prototype = {
       this.consume(stringPtr);
       while (this.input.length === 0 && tokens[tokens.length - 1] === '')
         tokens.pop();
+      this.inPipelessText = true;
       tokens.forEach(
         function(token, i) {
           var tok;
@@ -1618,6 +1622,7 @@ Lexer.prototype = {
           this.addText('text', token);
         }.bind(this)
       );
+      this.inPipelessText = false;
       this.tokens.push(this.tokEnd(this.tok('end-pipeless-text')));
       return true;
     }
