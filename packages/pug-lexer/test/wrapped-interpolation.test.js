@@ -51,3 +51,18 @@ test('unclosed inline interpolation cannot consume a later tag', function() {
     'End of line was reached with no closing bracket for interpolation.'
   );
 });
+
+test('unclosed interpolation in a pipeless block errors on its own line', function() {
+  [
+    'p.\n  see #[a(\ndiv ) home] tail\nspan next',
+    'p.\n  see #[a(\n  more text in the block\ndiv(title="x") ) home] tail',
+  ].forEach(function(src) {
+    try {
+      lex(src, {filename: 'pipeless.pug'});
+      throw new Error('Expected a missing bracket error');
+    } catch (err) {
+      expect(err.code).toBe('PUG:NO_END_BRACKET');
+      expect(err.line).toBe(2);
+    }
+  });
+});
