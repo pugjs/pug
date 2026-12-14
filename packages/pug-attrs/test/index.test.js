@@ -54,6 +54,8 @@ withOptions(
     test([{name: 'foo', val: true, mustEscape: true}], ' foo');
     test([{name: 'foo', val: 'foo', mustEscape: true}], '', {foo: false});
     test([{name: 'foo', val: 'foo', mustEscape: true}], ' foo', {foo: true});
+    test([{name: 'a"b', val: 'foo', mustEscape: true}], ' a"b', {foo: true});
+    test([{name: 'a\\b', val: 'foo', mustEscape: true}], ' a\\b', {foo: true});
     test([{name: 'foo', val: '"foo"', mustEscape: true}], ' foo="foo"');
     test(
       [
@@ -156,6 +158,12 @@ withOptions(
     test([{name: 'foo', val: 'foo', mustEscape: true}], '', {foo: false});
     test([{name: 'foo', val: 'foo', mustEscape: true}], ' foo="foo"', {
       foo: true,
+    });
+    test([{name: 'a"b', val: 'foo', mustEscape: true}], ' a"b="foo"', {
+      foo: 'foo',
+    });
+    test([{name: 'a\\b', val: 'foo', mustEscape: true}], ' a\\b="foo"', {
+      foo: 'foo',
     });
   }
 );
