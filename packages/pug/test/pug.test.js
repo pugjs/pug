@@ -1507,4 +1507,46 @@ describe('pug', function() {
       assert.strictEqual(pug.name, 'Pug');
     });
   });
+
+  describe('optional chaining', function() {
+    var locals = {
+      user: {name: 'Tobi', getName: function() {
+        return this.name;
+      }},
+    };
+
+    it('should accept `?.` in a buffered code expression', function() {
+      assert.strictEqual('<p>Tobi</p>', pug.render('p= user?.name', locals));
+    });
+
+    it('should accept `?.` in an interpolation', function() {
+      assert.strictEqual('<p>Tobi</p>', pug.render('p #{user?.name}', locals));
+    });
+
+    it('should accept `?.[` and `?.(`', function() {
+      assert.strictEqual(
+        '<p>TobiTobi</p>',
+        pug.render("p= user?.['name'] + user?.getName?.()", locals)
+      );
+    });
+
+    it('should accept `?.` in an attribute value', function() {
+      assert.strictEqual(
+        '<a href="/tobi">Tobi</a>',
+        pug.render('a(href=user?.url)= user?.name', {
+          user: {name: 'Tobi', url: '/tobi'},
+        })
+      );
+    });
+
+    it('should render an absent chain as empty', function() {
+      assert.strictEqual('<p></p>', pug.render('p= missing?.name', {}));
+    });
+
+    it('should still reject a line comment in an expression', function() {
+      assert.throws(function() {
+        pug.compile('p= foo // bar');
+      }, /Line comments not allowed in an expression/);
+    });
+  });
 });
