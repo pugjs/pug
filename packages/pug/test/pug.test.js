@@ -1547,9 +1547,16 @@ describe('pug', function() {
     });
 
     it('should still reject a line comment in an expression', function() {
-      assert.throws(function() {
+      var err;
+      try {
         pug.compile('p= foo // bar');
-      }, /Line comments not allowed in an expression/);
+      } catch (ex) {
+        err = ex;
+      }
+      assert.ok(err, 'expected a syntax error');
+      assert.ok(/Line comments not allowed/.test(err.message));
+      // `//` starts at column 8 in `p= foo // bar`
+      assert.strictEqual(8, err.column);
     });
   });
 });

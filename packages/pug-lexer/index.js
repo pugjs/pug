@@ -80,7 +80,7 @@ Lexer.prototype = {
     // A line comment would swallow the rest of the line, so it is not an
     // expression; is-expression enforced the same rule.
     parser.skipLineComment = function(startSkip) {
-      this.raise(startSkip, 'Line comments not allowed in an expression');
+      this.raise(this.pos, 'Line comments not allowed in an expression');
     };
 
     parser.nextToken();
