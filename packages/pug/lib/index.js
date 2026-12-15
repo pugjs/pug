@@ -63,20 +63,31 @@ function findReplacementFunc(plugins, name) {
  * Deeply nested templates overflow the JS call stack during compilation and
  * surface as a bare `RangeError: Maximum call stack size exceeded` with no
  * reference to the template that caused it. Catch that specific failure
- * around the compile pipeline and rethrow it as a clear `PUG:` error naming
- * the file. Anything else is rethrown unchanged.
+ * around the compile pipeline and rethrow it as a Pug error that names the
+ * file and keeps the original engine text. Anything else is rethrown
+ * unchanged.
  */
 function guardDeepNesting(fn, filename) {
   try {
     return fn();
   } catch (ex) {
     if (ex instanceof RangeError && /call stack/i.test(ex.message || '')) {
-      ex.message =
-        'PUG: ' +
-        (filename || 'template') +
-        ' is nested too deeply (maximum call stack exceeded during compilation). ' +
-        'The template exceeds the depth the runtime can compile.';
-      ex.code = 'PUG:DEEP_NESTING';
+      filename = filename || 'template';
+      var msg =
+        (ex.message || 'Maximum call stack size exceeded') +
+        ' while compiling; the template is probably nested too deeply';
+      var err = new Error(filename + ': ' + msg);
+      err.code = 'PUG:DEEP_NESTING';
+      err.msg = msg;
+      err.filename = filename;
+      err.toJSON = function() {
+        return {
+          code: this.code,
+          msg: this.msg,
+          filename: this.filename,
+        };
+      };
+      throw err;
     }
     throw ex;
   }
@@ -307,7 +318,7 @@ exports.compile = function(str, options) {
       filterAliases: options.filterAliases,
       plugins: options.plugins,
     });
-  }, options.filename || 'template');
+  }, options.filename);
 
   var res = options.inlineRuntimeFunctions
     ? new Function('', parsed.body + ';return template;')()
@@ -357,7 +368,7 @@ exports.compileClientWithDependenciesTracked = function(str, options) {
       filterAliases: options.filterAliases,
       plugins: options.plugins,
     });
-  }, options.filename || (options.name || 'template'));
+  }, options.filename || options.name);
 
   var body = parsed.body;
 

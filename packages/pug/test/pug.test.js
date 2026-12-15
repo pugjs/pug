@@ -1502,6 +1502,24 @@ describe('pug', function() {
     });
   });
 
+  describe('.compile() with deep nesting', function() {
+    it('should report PUG:DEEP_NESTING with the filename', function() {
+      assert.throws(
+        function() {
+          pug.compile('div: '.repeat(20000) + 'x', {filename: 'deep.pug'});
+        },
+        function(err) {
+          return (
+            err instanceof Error &&
+            err.code === 'PUG:DEEP_NESTING' &&
+            err.filename === 'deep.pug' &&
+            err.message.indexOf('deep.pug') !== -1
+          );
+        }
+      );
+    });
+  });
+
   describe('.name', function() {
     it('should have a name attribute', function() {
       assert.strictEqual(pug.name, 'Pug');
