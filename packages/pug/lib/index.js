@@ -60,6 +60,29 @@ function findReplacementFunc(plugins, name) {
 }
 
 /**
+ * Deeply nested templates overflow the JS call stack during compilation and
+ * surface as a bare `RangeError: Maximum call stack size exceeded` with no
+ * reference to the template that caused it. Catch that specific failure
+ * around the compile pipeline and rethrow it as a clear `PUG:` error naming
+ * the file. Anything else is rethrown unchanged.
+ */
+function guardDeepNesting(fn, filename) {
+  try {
+    return fn();
+  } catch (ex) {
+    if (ex instanceof RangeError && /call stack/i.test(ex.message || '')) {
+      ex.message =
+        'PUG: ' +
+        (filename || 'template') +
+        ' is nested too deeply (maximum call stack exceeded during compilation). ' +
+        'The template exceeds the depth the runtime can compile.';
+      ex.code = 'PUG:DEEP_NESTING';
+    }
+    throw ex;
+  }
+}
+
+/**
  * Object for global custom filters.  Note that you can also just pass a `filters`
  * option to any other method.
  */
@@ -266,23 +289,25 @@ exports.compile = function(str, options) {
 
   str = String(str);
 
-  var parsed = compileBody(str, {
-    compileDebug: options.compileDebug !== false,
-    filename: options.filename,
-    basedir: options.basedir,
-    pretty: options.pretty,
-    doctype: options.doctype,
-    inlineRuntimeFunctions: options.inlineRuntimeFunctions,
-    globals: options.globals,
-    self: options.self,
-    includeSources: options.compileDebug === true,
-    debug: options.debug,
-    templateName: 'template',
-    filters: options.filters,
-    filterOptions: options.filterOptions,
-    filterAliases: options.filterAliases,
-    plugins: options.plugins,
-  });
+  var parsed = guardDeepNesting(function() {
+    return compileBody(str, {
+      compileDebug: options.compileDebug !== false,
+      filename: options.filename,
+      basedir: options.basedir,
+      pretty: options.pretty,
+      doctype: options.doctype,
+      inlineRuntimeFunctions: options.inlineRuntimeFunctions,
+      globals: options.globals,
+      self: options.self,
+      includeSources: options.compileDebug === true,
+      debug: options.debug,
+      templateName: 'template',
+      filters: options.filters,
+      filterOptions: options.filterOptions,
+      filterAliases: options.filterAliases,
+      plugins: options.plugins,
+    });
+  }, options.filename || 'template');
 
   var res = options.inlineRuntimeFunctions
     ? new Function('', parsed.body + ';return template;')()
@@ -314,23 +339,25 @@ exports.compileClientWithDependenciesTracked = function(str, options) {
   var options = options || {};
 
   str = String(str);
-  var parsed = compileBody(str, {
-    compileDebug: options.compileDebug,
-    filename: options.filename,
-    basedir: options.basedir,
-    pretty: options.pretty,
-    doctype: options.doctype,
-    inlineRuntimeFunctions: options.inlineRuntimeFunctions !== false,
-    globals: options.globals,
-    self: options.self,
-    includeSources: options.compileDebug,
-    debug: options.debug,
-    templateName: options.name || 'template',
-    filters: options.filters,
-    filterOptions: options.filterOptions,
-    filterAliases: options.filterAliases,
-    plugins: options.plugins,
-  });
+  var parsed = guardDeepNesting(function() {
+    return compileBody(str, {
+      compileDebug: options.compileDebug,
+      filename: options.filename,
+      basedir: options.basedir,
+      pretty: options.pretty,
+      doctype: options.doctype,
+      inlineRuntimeFunctions: options.inlineRuntimeFunctions !== false,
+      globals: options.globals,
+      self: options.self,
+      includeSources: options.compileDebug,
+      debug: options.debug,
+      templateName: options.name || 'template',
+      filters: options.filters,
+      filterOptions: options.filterOptions,
+      filterAliases: options.filterAliases,
+      plugins: options.plugins,
+    });
+  }, options.filename || (options.name || 'template'));
 
   var body = parsed.body;
 
