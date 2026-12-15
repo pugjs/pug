@@ -75,11 +75,7 @@ Lexer.prototype = {
   isExpression: function(exp) {
     // Parse with a current acorn so that expressions the JavaScript engine
     // accepts, such as optional chaining (ES2020), are not rejected here.
-    var parser = new acorn.Parser(
-      {ecmaVersion: 'latest'},
-      String(exp),
-      0
-    );
+    var parser = new acorn.Parser({ecmaVersion: 'latest'}, String(exp), 0);
 
     // A line comment would swallow the rest of the line, so it is not an
     // expression; is-expression enforced the same rule.

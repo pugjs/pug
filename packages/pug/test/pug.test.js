@@ -1510,9 +1510,12 @@ describe('pug', function() {
 
   describe('optional chaining', function() {
     var locals = {
-      user: {name: 'Tobi', getName: function() {
-        return this.name;
-      }},
+      user: {
+        name: 'Tobi',
+        getName: function() {
+          return this.name;
+        },
+      },
     };
 
     it('should accept `?.` in a buffered code expression', function() {
