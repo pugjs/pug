@@ -37199,6 +37199,390 @@ Object {
 }
 `;
 
+exports[`optional-chaining.pug 1`] = `
+Array [
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 2,
+        "line": 1,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 1,
+      },
+    },
+    "type": "tag",
+    "val": "p",
+  },
+  Object {
+    "buffer": true,
+    "loc": Object {
+      "end": Object {
+        "column": 14,
+        "line": 1,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 2,
+        "line": 1,
+      },
+    },
+    "mustEscape": true,
+    "type": "code",
+    "val": "user?.name",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 1,
+        "line": 2,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 2,
+      },
+    },
+    "type": "newline",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 2,
+        "line": 2,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 2,
+      },
+    },
+    "type": "tag",
+    "val": "p",
+  },
+  Object {
+    "buffer": true,
+    "loc": Object {
+      "end": Object {
+        "column": 16,
+        "line": 2,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 3,
+        "line": 2,
+      },
+    },
+    "mustEscape": true,
+    "type": "interpolated-code",
+    "val": "user?.name",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 1,
+        "line": 3,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 3,
+      },
+    },
+    "type": "newline",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 2,
+        "line": 3,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 3,
+      },
+    },
+    "type": "tag",
+    "val": "p",
+  },
+  Object {
+    "buffer": true,
+    "loc": Object {
+      "end": Object {
+        "column": 16,
+        "line": 3,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 3,
+        "line": 3,
+      },
+    },
+    "mustEscape": false,
+    "type": "interpolated-code",
+    "val": "user?.name",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 1,
+        "line": 4,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 4,
+      },
+    },
+    "type": "newline",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 2,
+        "line": 4,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 4,
+      },
+    },
+    "type": "tag",
+    "val": "p",
+  },
+  Object {
+    "buffer": true,
+    "loc": Object {
+      "end": Object {
+        "column": 18,
+        "line": 4,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 2,
+        "line": 4,
+      },
+    },
+    "mustEscape": true,
+    "type": "code",
+    "val": "user?.['name']",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 1,
+        "line": 5,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 5,
+      },
+    },
+    "type": "newline",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 2,
+        "line": 5,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 5,
+      },
+    },
+    "type": "tag",
+    "val": "p",
+  },
+  Object {
+    "buffer": true,
+    "loc": Object {
+      "end": Object {
+        "column": 21,
+        "line": 5,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 2,
+        "line": 5,
+      },
+    },
+    "mustEscape": true,
+    "type": "code",
+    "val": "user?.getName?.()",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 1,
+        "line": 6,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 6,
+      },
+    },
+    "type": "newline",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 2,
+        "line": 6,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 6,
+      },
+    },
+    "type": "tag",
+    "val": "a",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 3,
+        "line": 6,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 2,
+        "line": 6,
+      },
+    },
+    "type": "start-attributes",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 17,
+        "line": 6,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 3,
+        "line": 6,
+      },
+    },
+    "mustEscape": true,
+    "name": "href",
+    "type": "attribute",
+    "val": "user?.url",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 18,
+        "line": 6,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 17,
+        "line": 6,
+      },
+    },
+    "type": "end-attributes",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 23,
+        "line": 6,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 19,
+        "line": 6,
+      },
+    },
+    "type": "text",
+    "val": "link",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 1,
+        "line": 7,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 7,
+      },
+    },
+    "type": "newline",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 2,
+        "line": 7,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 7,
+      },
+    },
+    "type": "tag",
+    "val": "p",
+  },
+  Object {
+    "buffer": true,
+    "loc": Object {
+      "end": Object {
+        "column": 17,
+        "line": 7,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 2,
+        "line": 7,
+      },
+    },
+    "mustEscape": true,
+    "type": "code",
+    "val": "missing?.name",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 1,
+        "line": 8,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 8,
+      },
+    },
+    "type": "newline",
+  },
+  Object {
+    "loc": Object {
+      "end": Object {
+        "column": 1,
+        "line": 8,
+      },
+      "filename": "<basedir>/packages/pug-lexer/test/cases/optional-chaining.pug",
+      "start": Object {
+        "column": 1,
+        "line": 8,
+      },
+    },
+    "type": "eos",
+  },
+]
+`;
+
 exports[`pipeless-comments.pug 1`] = `
 Array [
   Object {

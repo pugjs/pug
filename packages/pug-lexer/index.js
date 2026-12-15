@@ -1,7 +1,7 @@
 'use strict';
 
 var assert = require('assert');
-var isExpression = require('is-expression');
+var acorn = require('acorn');
 var characterParser = require('character-parser');
 var error = require('pug-error');
 
@@ -73,9 +73,22 @@ Lexer.prototype = {
   },
 
   isExpression: function(exp) {
-    return isExpression(exp, {
-      throw: true,
-    });
+    // Parse with a current acorn so that expressions the JavaScript engine
+    // accepts, such as optional chaining (ES2020), are not rejected here.
+    var parser = new acorn.Parser({ecmaVersion: 'latest'}, String(exp), 0);
+
+    // A line comment would swallow the rest of the line, so it is not an
+    // expression; is-expression enforced the same rule.
+    parser.skipLineComment = function(startSkip) {
+      this.raise(this.pos, 'Line comments not allowed in an expression');
+    };
+
+    parser.nextToken();
+    parser.parseExpression();
+
+    if (parser.type !== acorn.tokTypes.eof) {
+      parser.unexpected();
+    }
   },
 
   assertExpression: function(exp, noThrow) {
