@@ -39,15 +39,15 @@ function toConstant(src) {
   return constantinople.toConstant(src, {pug: runtime, pug_interp: undefined});
 }
 
-
-// Ensure includeSources values are strings (fs.read may yield Buffers)
-// and only keep sources for files referenced by pug_debug_filename.
-function normalizeIncludeSources(includeSources, debugFilenames) {
+// Direct pug-code-gen callers may pass Buffer values in includeSources.
+// Convert only Buffers so null/undefined still fall through as on master.
+function normalizeIncludeSources(includeSources) {
   var sources = {};
-  Object.keys(debugFilenames).forEach(function(filename) {
-    if (Object.prototype.hasOwnProperty.call(includeSources, filename)) {
-      sources[filename] = includeSources[filename].toString('utf8');
-    }
+  Object.keys(includeSources).forEach(function(filename) {
+    var source = includeSources[filename];
+    sources[filename] = Buffer.isBuffer(source)
+      ? source.toString('utf8')
+      : source;
   });
   return sources;
 }
@@ -185,12 +185,7 @@ Compiler.prototype = {
       if (this.options.includeSources) {
         js =
           'var pug_debug_sources = ' +
-          stringify(
-            normalizeIncludeSources(
-              this.options.includeSources,
-              this.debugFilenames
-            )
-          ) +
+          stringify(normalizeIncludeSources(this.options.includeSources)) +
           ';\n' +
           js;
       }

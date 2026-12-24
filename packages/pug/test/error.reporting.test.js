@@ -202,6 +202,32 @@ describe('error reporting', function() {
         expect(err.message).toMatch(/-foo\(\)/);
       });
     });
+    describe('when includeSources values are Buffers', function() {
+      it('still includes source context from pug-code-gen', function() {
+        var path = __dirname + '/fixtures/runtime.error.pug';
+        var err = getFileError(path, {
+          compileDebug: true,
+          plugins: [
+            {
+              generateCode: function(ast, options) {
+                var includeSources = {};
+                Object.keys(options.includeSources || {}).forEach(function(
+                  filename
+                ) {
+                  includeSources[filename] = Buffer.from(
+                    options.includeSources[filename]
+                  );
+                });
+                options.includeSources = includeSources;
+                return require('pug-code-gen')(ast, options);
+              },
+            },
+          ],
+        });
+        expect(err.message).toMatch(/runtime\.error\.pug:1/);
+        expect(err.message).toMatch(/-foo\(\)/);
+      });
+    });
     describe('in a mixin', function() {
       it('includes detail of where the error was thrown including the filename', function() {
         var err = getFileError(
