@@ -97,7 +97,6 @@ function Compiler(node, options) {
   }
 
   this.debug = false !== options.compileDebug;
-  this.debugFilenames = Object.create(null);
   this.indents = 0;
   this.parentIndents = 0;
   this.terse = false;
@@ -351,10 +350,8 @@ Compiler.prototype = {
     if (debug && node.debug !== false && node.type !== 'Block') {
       if (node.line) {
         var js = ';pug_debug_line = ' + node.line;
-        if (node.filename) {
-          this.debugFilenames[node.filename] = true;
+        if (node.filename)
           js += ';pug_debug_filename = ' + stringify(node.filename);
-        }
         this.buf.push(js + ';');
       }
     }
