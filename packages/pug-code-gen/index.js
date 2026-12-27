@@ -39,6 +39,19 @@ function toConstant(src) {
   return constantinople.toConstant(src, {pug: runtime, pug_interp: undefined});
 }
 
+// Direct pug-code-gen callers may pass Buffer values in includeSources.
+// Convert only Buffers so null/undefined still fall through as on master.
+function normalizeIncludeSources(includeSources) {
+  var sources = {};
+  Object.keys(includeSources).forEach(function(filename) {
+    var source = includeSources[filename];
+    sources[filename] = Buffer.isBuffer(source)
+      ? source.toString('utf8')
+      : source;
+  });
+  return sources;
+}
+
 function isIdentifier(name) {
   return /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(name);
 }
@@ -171,7 +184,7 @@ Compiler.prototype = {
       if (this.options.includeSources) {
         js =
           'var pug_debug_sources = ' +
-          stringify(this.options.includeSources) +
+          stringify(normalizeIncludeSources(this.options.includeSources)) +
           ';\n' +
           js;
       }
