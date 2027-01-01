@@ -110,11 +110,15 @@ function walkAST(ast, before, after, options) {
   function walkAndMergeNodes(nodes) {
     return nodes.reduce(function(nodes, node) {
       var result = walkAST(node, before, after, options);
+      // push in place, copying the list for every sibling would be quadratic
       if (Array.isArray(result)) {
-        return nodes.concat(result);
+        result.forEach(function(child) {
+          nodes.push(child);
+        });
       } else {
-        return nodes.concat([result]);
+        nodes.push(result);
       }
+      return nodes;
     }, []);
   }
 }
