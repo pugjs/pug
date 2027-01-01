@@ -126,6 +126,39 @@ describe('replace([])', function() {
     );
   });
 
+  test('many siblings keep their order', function() {
+    var siblings = [];
+    for (var i = 0; i < 20000; i++) {
+      siblings.push({type: 'Text', val: String(i)});
+    }
+    // nested blocks at the start, in the middle and at the end
+    var nodes = [
+      {type: 'Block', nodes: siblings.slice(0, 5000)},
+      {type: 'Block', nodes: []},
+    ].concat(siblings.slice(5000, 15000), [
+      {type: 'Block', nodes: siblings.slice(15000)},
+    ]);
+    var nodeCount = nodes.length;
+
+    var ast = walk({type: 'Block', nodes: nodes}, null, function(
+      node,
+      replace
+    ) {
+      if (node.type === 'Block' && replace.arrayAllowed) {
+        replace(node.nodes);
+      }
+    });
+
+    expect(ast.nodes.length).toBe(siblings.length);
+    expect(
+      ast.nodes.every(function(node, index) {
+        return node === siblings[index];
+      })
+    ).toBe(true);
+    // the array that was passed in is not modified
+    expect(nodes.length).toBe(nodeCount);
+  });
+
   test('adding include filters', function() {
     var ast = walk(parse(lex('include:filter1:filter2 file')), function(
       node,
